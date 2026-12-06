@@ -1,0 +1,95 @@
+==== registerBeehiveDrops
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.FOREST', ['this']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.FOREST', ['this']) | 0.7
+new 'forestry/apiculture/genetics/HiveDrop' | 8, 'BeeDefinition.FOREST'.getRainResist(), ['this']
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['this']
+addDrops 'hiveRegistry' | 'Forestry:forest', [new HiveDrop(80, 'BeeDefinition.FOREST', ['this']).setIgnobleShare(0.7), new HiveDrop(8, 'BeeDefinition.FOREST'.getRainResist(), ['this']), new HiveDrop(3, 'BeeDefinition.VALIANT', ['this'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.MEADOWS', ['this']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.MEADOWS', ['this']) | 0.7
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['this']
+addDrops 'hiveRegistry' | 'Forestry:meadows', [new HiveDrop(80, 'BeeDefinition.MEADOWS', ['this']).setIgnobleShare(0.7), new HiveDrop(3, 'BeeDefinition.VALIANT', ['this'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.MODEST', ['local1']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.MODEST', ['local1']) | 0.7
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['local1']
+addDrops 'hiveRegistry' | 'Forestry:desert', [new HiveDrop(80, 'BeeDefinition.MODEST', ['local1']).setIgnobleShare(0.7), new HiveDrop(3, 'BeeDefinition.VALIANT', ['local1'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.TROPICAL', ['local2']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.TROPICAL', ['local2']) | 0.7
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['local2']
+addDrops 'hiveRegistry' | 'Forestry:jungle', [new HiveDrop(80, 'BeeDefinition.TROPICAL', ['local2']).setIgnobleShare(0.7), new HiveDrop(3, 'BeeDefinition.VALIANT', ['local2'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 90, 'BeeDefinition.ENDED', ['local3']
+addDrops 'hiveRegistry' | 'Forestry:end', [new HiveDrop(90, 'BeeDefinition.ENDED', ['local3'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.WINTRY', ['local4']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.WINTRY', ['local4']) | 0.5
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['local4']
+addDrops 'hiveRegistry' | 'Forestry:snow', [new HiveDrop(80, 'BeeDefinition.WINTRY', ['local4']).setIgnobleShare(0.5), new HiveDrop(3, 'BeeDefinition.VALIANT', ['local4'])]
+new 'forestry/apiculture/genetics/HiveDrop' | 80, 'BeeDefinition.MARSHY', ['local5']
+setIgnobleShare new HiveDrop(80, 'BeeDefinition.MARSHY', ['local5']) | 0.4
+new 'forestry/apiculture/genetics/HiveDrop' | 3, 'BeeDefinition.VALIANT', ['local5']
+addDrops 'hiveRegistry' | 'Forestry:swamp', [new HiveDrop(80, 'BeeDefinition.MARSHY', ['local5']).setIgnobleShare(0.4), new HiveDrop(3, 'BeeDefinition.VALIANT', ['local5'])]
+==== createHives
+registerHive 'hiveRegistry' | 'Forestry:forest', 'HiveDescription.FOREST'
+registerHive 'hiveRegistry' | 'Forestry:meadows', 'HiveDescription.MEADOWS'
+registerHive 'hiveRegistry' | 'Forestry:desert', 'HiveDescription.DESERT'
+registerHive 'hiveRegistry' | 'Forestry:jungle', 'HiveDescription.JUNGLE'
+registerHive 'hiveRegistry' | 'Forestry:end', 'HiveDescription.END'
+registerHive 'hiveRegistry' | 'Forestry:snow', 'HiveDescription.SNOW'
+registerHive 'hiveRegistry' | 'Forestry:swamp', 'HiveDescription.SWAMP'
+==== registerRecipes
+addRecipe None | 'ItemRegistryApiculture.apiaristHat', ['###', '# #', 35, 'local1']
+addRecipe None | 'ItemRegistryApiculture.apiaristChest', ['# #', '###', '###', 35, 'local1']
+addRecipe None | 'ItemRegistryApiculture.apiaristLegs', ['###', '# #', '# #', 35, 'local1']
+addRecipe None | 'ItemRegistryApiculture.apiaristBoots', ['# #', '# #', 35, 'local1']
+addRecipe None | 'ItemRegistryApiculture.habitatLocator', [' X', 'X#X', ' X', 35, 'dustRedstone', 88, 'ingotBronze']
+addRecipe None | 'ItemRegistryApiculture.scoop', ['#X#', '###', ' #', 35, 'stickWood', 88, 'Blocks.field_150325_L']
+addRecipe None | new ItemStack('Items.field_151123_aH'), ['#X#', '#X#', '#X#', 35, 'ItemRegistryApiculture.propolis', 88, ItemPollenCluster.EnumPollenCluster.NORMALx1]
+addRecipe None | new ItemStack('Items.field_151060_bw'), ['#X#', '#Y#', '#X#', 35, 'ItemRegistryApiculture.honeyDrop', 88, 'ItemRegistryApiculture.honeydew', 89, 'Items.field_151127_ba']
+addRecipe None | 'ItemRegistryApiculture.frameUntreated', ['###', '#S#', '###', 35, 'stickWood', 83, 'Items.field_151007_F']
+addRecipe None | 'ItemRegistryApiculture.frameImpregnated', ['###', '#S#', '###', 35, 'ItemRegistryCore.stickImpregnated', 83, 'Items.field_151007_F']
+addRecipe None | 'ItemRegistryApiculture.minecartBeehouse'.getBeeHouseMinecart(), ['B', 'C', 66, 'BlockRegistryApiculture.apiculture'.get('BlockApicultureType.BEEHOUSE'), 67, 'Items.field_151143_au']
+addRecipe None | 'ItemRegistryApiculture.minecartBeehouse'.getApiaryMinecart(), ['B', 'C', 66, 'BlockRegistryApiculture.apiculture'.get('BlockApicultureType.APIARY'), 67, 'Items.field_151143_au']
+addRecipe None | new ItemStack('ItemRegistryFood.honeyedSlice', 4), ['###', '#X#', '###', 35, 'ItemRegistryApiculture.honeyDrop', 88, 'Items.field_151025_P']
+addRecipe None | 'ItemRegistryFood.honeyPot', ['# #', ' X', '# #', 35, 'ItemRegistryApiculture.honeyDrop', 88, 'ItemRegistryFluids.waxCapsuleEmpty']
+addRecipe None | 'ItemRegistryFood.ambrosia', ['#Y#', 'XXX', '###', 35, 'ItemRegistryApiculture.honeydew', 88, 'ItemRegistryApiculture.royalJelly', 89, 'ItemRegistryFluids.waxCapsuleEmpty']
+addRecipe None | 'ForestryAPI.activeMode'.getStackSetting('recipe.output.capsule'), ['###', 35, 'ItemRegistryCore.beeswax']
+addRecipe None | 'ForestryAPI.activeMode'.getStackSetting('recipe.output.refractory'), ['###', 35, 'ItemRegistryCore.refractoryWax']
+addRecipe None | 'ItemRegistryCore.bituminousPeat'.getItemStack(), [' #', 'XYX', ' #', 35, 'dustAsh', 88, 'ItemRegistryCore.peat', 89, 'ItemRegistryApiculture.propolis']
+addRecipe None | new ItemStack('Blocks.field_150478_aa', 3), [' #', ' #', ' Y', 35, 'ItemRegistryCore.beeswax', 89, 'stickWood']
+addRecipe None | 'ItemRegistryCore.craftingMaterial'.getPulsatingMesh(), ['# #', ' #', '# #', 35, ItemPropolis.EnumPropolis.PULSATINGx1]
+addRecipe None | 'ItemRegistryApiculture.waxCast', ['###', '# #', '###', 35, 'ItemRegistryCore.beeswax']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.PLAIN'), ['###', '#X#', '###', 88, 'ItemRegistryCore.impregnatedCasing', 35, 'ItemRegistryCore.craftingMaterial'.getScentedPaneling()]
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.SWARMER'), ['#G#', ' X', '#G#', 35, ItemElectronTube.EnumElectronTube.DIAMONDx1, 88, 'BlockRegistryApiculture.alveary', 71, 'ingotGold']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.FAN'), ['I I', ' X', 'I#I', 35, ItemElectronTube.EnumElectronTube.GOLDx1, 88, 'BlockRegistryApiculture.alveary', 73, 'ingotIron']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.HEATER'), ['#I#', ' X', 'YYY', 35, ItemElectronTube.EnumElectronTube.GOLDx1, 88, 'BlockRegistryApiculture.alveary', 73, 'ingotIron', 89, 'stone']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.HYGRO'), ['GIG', 'GXG', 'GIG', 88, 'BlockRegistryApiculture.alveary', 73, 'ingotIron', 71, 'blockGlass']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.STABILIZER'), ['G G', 'GXG', 'G G', 88, 'BlockRegistryApiculture.alveary', 71, 'gemQuartz']
+addRecipe None | 'BlockRegistryApiculture.alveary'.get('Type.SIEVE'), ['III', ' X', 'WWW', 88, 'BlockRegistryApiculture.alveary', 73, 'ingotIron', 87, 'ItemRegistryCore.craftingMaterial'.getWovenSilk()]
+addRecipe 'RecipeManagers.squeezerManager' | 10, ['ItemRegistryApiculture.honeyDrop'.getItemStack()], 'local3', 'ItemRegistryApiculture.propolis'.getItemStack(), 5
+addRecipe 'RecipeManagers.squeezerManager' | 10, ['ItemRegistryApiculture.honeydew'.getItemStack()], 'local3'
+addRecipe 'RecipeManagers.squeezerManager' | 10, ['local4', new ItemStack('Blocks.field_150354_m')], 'Fluids.LAVA'.getFluid(2000)
+addRecipe 'RecipeManagers.squeezerManager' | 10, ['local4', new ItemStack('Blocks.field_150354_m', 1, 1)], 'Fluids.LAVA'.getFluid(2000)
+addRecipe 'RecipeManagers.squeezerManager' | 10, ['local4', new ItemStack('Blocks.field_150346_d')], 'Fluids.LAVA'.getFluid(1600)
+addRecipe 'RecipeManagers.carpenterManager' | 100, 'Fluids.WATER'.getFluid(2000), None, 'ItemRegistryApiculture.beealyzer'.getItemStack(), ['X#X', 'X#X', 'RDR', 35, 'paneGlass', 88, 'ingotTin', 82, 'dustRedstone', 68, 'gemDiamond']
+addRecipe 'RecipeManagers.carpenterManager' | 50, 'Fluids.HONEY'.getFluid(500), None, 'ItemRegistryCore.craftingMaterial'.getScentedPaneling(), [' J', '###', 'WPW', 35, 'plankWood', 74, 'ItemRegistryApiculture.royalJelly', 87, 'ItemRegistryCore.beeswax', 80, ItemPollenCluster.EnumPollenCluster.NORMALx1]
+addRecipe 'RecipeManagers.carpenterManager' | 30, 'Fluids.WATER'.getFluid(600), None, 'BlockRegistryApiculture.candle'.getUnlitCandle(24), [' X', '###', '###', 35, 'ItemRegistryCore.beeswax', 88, 'Items.field_151007_F']
+addRecipe 'RecipeManagers.carpenterManager' | 10, 'Fluids.WATER'.getFluid(200), None, 'BlockRegistryApiculture.candle'.getUnlitCandle(6), ['#X#', 35, 'ItemRegistryCore.beeswax', 88, 'ItemRegistryCore.craftingMaterial'.getSilkWisp()]
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.HONEYx1, of('ItemRegistryCore.beeswax'.getItemStack(), 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.9)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.COCOAx1, of('ItemRegistryCore.beeswax'.getItemStack(), 1.0, new ItemStack('Items.field_151100_aR', 1, 3), 0.5)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.SIMMERINGx1, of('ItemRegistryCore.refractoryWax'.getItemStack(), 1.0, 'ItemRegistryCore.phosphor'.getItemStack(2), 0.7)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.STRINGYx1, of('ItemRegistryApiculture.propolis'.getItemStack(), 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.4)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.DRIPPINGx1, of('ItemRegistryApiculture.honeydew'.getItemStack(), 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.4)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.FROZENx1, of('ItemRegistryCore.beeswax'.getItemStack(), 0.8, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.7, new ItemStack('Items.field_151126_ay'), 0.4, ItemPollenCluster.EnumPollenCluster.CRYSTALLINEx1, 0.2)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.SILKYx1, of('ItemRegistryApiculture.honeyDrop'.getItemStack(), 1.0, ItemPropolis.EnumPropolis.SILKYx1, 0.8)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.PARCHEDx1, of('ItemRegistryCore.beeswax'.getItemStack(), 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.9)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.MYSTERIOUSx1, of(ItemPropolis.EnumPropolis.PULSATINGx1, 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.4)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.IRRADIATEDx1, of()
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.POWDERYx1, of('ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.2, 'ItemRegistryCore.beeswax'.getItemStack(), 0.2, new ItemStack('Items.field_151016_H'), 0.9)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.WHEATENx1, of('ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.2, 'ItemRegistryCore.beeswax'.getItemStack(), 0.2, new ItemStack('Items.field_151015_O'), 0.8)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.MOSSYx1, of('ItemRegistryCore.beeswax'.getItemStack(), 1.0, 'ItemRegistryApiculture.honeyDrop'.getItemStack(), 0.9)
+addRecipe 'RecipeManagers.centrifugeManager' | 20, ItemHoneycomb.EnumHoneyComb.MELLOWx1, of('ItemRegistryApiculture.honeydew'.getItemStack(), 0.6, 'ItemRegistryCore.beeswax'.getItemStack(), 0.2, new ItemStack('Items.field_151128_bU'), 0.3)
+addRecipe 'RecipeManagers.centrifugeManager' | 5, ItemPropolis.EnumPropolis.SILKYx1, of('ItemRegistryCore.craftingMaterial'.getSilkWisp(), 0.6, 'ItemRegistryApiculture.propolis'.getItemStack(), 0.1)
+addRecipe 'RecipeManagers.fermenterManager' | 'ItemRegistryApiculture.honeydew'.getItemStack(), 500, 1.0, 'Fluids.SHORT_MEAD'.getFluid(1), 'Fluids.HONEY'.getFluid(1)
+addRecipe 'RecipeManagers.stillManager' | 100, 'Fluids.SHORT_MEAD'.getFluid(10), 'Fluids.MEAD'.getFluid(5)
+addRecipe None | 'BlockRegistryCore.core'.get('BlockCoreType.ANALYZER'), ['XTX', ' Y', 'X X', 89, 'ItemRegistryCore.sturdyCasing', 84, 'ItemRegistryApiculture.beealyzer', 88, 'ingotBronze']
+addRecipe None | 'BlockRegistryApiculture.apiculture'.get('BlockApicultureType.APIARY'), ['XXX', '#C#', '###', 88, 'slabWood', 35, 'plankWood', 67, 'ItemRegistryCore.impregnatedCasing']
+addRecipe None | new ItemStack('BlockRegistryApiculture.apicultureChest'), [' #', 'XYX', 'XXX', 35, 'blockGlass', 88, 'beeComb', 89, 'chestWood']
+addRecipe None | 'BlockRegistryApiculture.apiculture'.get('BlockApicultureType.BEEHOUSE'), ['XXX', '#C#', '###', 88, 'slabWood', 35, 'plankWood', 67, 'beeComb']

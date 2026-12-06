@@ -1,0 +1,2094 @@
+{
+ "species": [
+  {
+   "enum": "FOREST",
+   "class": "BeeDefinition$1",
+   "branch": "HONEY",
+   "binomial": "nigrocincta",
+   "dominant": true,
+   "primary": 1691884,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "HONEY",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "FLOWERING": "Flowering.SLOWER",
+    "FERTILITY": "Fertility.HIGH"
+   },
+   "mutations": []
+  },
+  {
+   "enum": "MEADOWS",
+   "class": "BeeDefinition$2",
+   "branch": "HONEY",
+   "binomial": "florea",
+   "dominant": true,
+   "primary": 15667998,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "HONEY",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "FLOWERING": "Flowering.SLOWER"
+   },
+   "mutations": []
+  },
+  {
+   "enum": "COMMON",
+   "class": "BeeDefinition$3",
+   "branch": "HONEY",
+   "binomial": "cerana",
+   "dominant": true,
+   "primary": 11711154,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "HONEY",
+      "count": 1
+     },
+     0.35
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER"
+   },
+   "mutations": [],
+   "partial": [
+    "registerMutations"
+   ]
+  },
+  {
+   "enum": "CULTIVATED",
+   "class": "BeeDefinition$4",
+   "branch": "HONEY",
+   "binomial": "mellifera",
+   "dominant": true,
+   "primary": 5715180,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "HONEY",
+      "count": 1
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.FAST",
+    "LIFESPAN": "Lifespan.SHORTEST"
+   },
+   "mutations": [],
+   "partial": [
+    "registerMutations"
+   ]
+  },
+  {
+   "enum": "NOBLE",
+   "class": "BeeDefinition$5",
+   "branch": "NOBLE",
+   "binomial": "nobilis",
+   "dominant": false,
+   "primary": 15505945,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "DRIPPING",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT",
+    "FLOWERING": "Flowering.SLOW"
+   },
+   "mutations": [
+    {
+     "a": "COMMON",
+     "b": "CULTIVATED",
+     "chance": 10,
+     "restrict": []
+    }
+   ]
+  },
+  {
+   "enum": "MAJESTIC",
+   "class": "BeeDefinition$6",
+   "branch": "NOBLE",
+   "binomial": "regalis",
+   "dominant": true,
+   "primary": 8323072,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "DRIPPING",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.SHORTENED",
+    "FERTILITY": "Fertility.MAXIMUM"
+   },
+   "mutations": [
+    {
+     "a": "NOBLE",
+     "b": "CULTIVATED",
+     "chance": 8,
+     "restrict": []
+    }
+   ]
+  },
+  {
+   "enum": "IMPERIAL",
+   "class": "BeeDefinition$7",
+   "branch": "NOBLE",
+   "binomial": "imperatorius",
+   "dominant": false,
+   "primary": 10739759,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "DRIPPING",
+      "count": 1
+     },
+     0.2
+    ],
+    [
+     {
+      "call": "getItemStack",
+      "args": [],
+      "recv": "ItemRegistryApiculture.royalJelly"
+     },
+     0.15
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.NORMAL",
+    "EFFECT": "AlleleEffect.effectBeatific"
+   },
+   "mutations": [
+    {
+     "a": "NOBLE",
+     "b": "MAJESTIC",
+     "chance": 8,
+     "restrict": []
+    }
+   ],
+   "haseffect": true
+  },
+  {
+   "enum": "DILIGENT",
+   "class": "BeeDefinition$8",
+   "branch": "INDUSTRIOUS",
+   "binomial": "sedulus",
+   "dominant": false,
+   "primary": 12720620,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "STRINGY",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT",
+    "FLOWERING": "Flowering.SLOW"
+   },
+   "mutations": [
+    {
+     "a": "COMMON",
+     "b": "CULTIVATED",
+     "chance": 10,
+     "restrict": []
+    }
+   ]
+  },
+  {
+   "enum": "UNWEARY",
+   "class": "BeeDefinition$9",
+   "branch": "INDUSTRIOUS",
+   "binomial": "assiduus",
+   "dominant": true,
+   "primary": 1698906,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "STRINGY",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.SHORTENED"
+   },
+   "mutations": [
+    {
+     "a": "DILIGENT",
+     "b": "CULTIVATED",
+     "chance": 8,
+     "restrict": []
+    }
+   ]
+  },
+  {
+   "enum": "INDUSTRIOUS",
+   "class": "BeeDefinition$10",
+   "branch": "INDUSTRIOUS",
+   "binomial": "industria",
+   "dominant": false,
+   "primary": 16777215,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "STRINGY",
+      "count": 1
+     },
+     0.2
+    ],
+    [
+     {
+      "item": "ItemPollenCluster",
+      "kind": "NORMAL",
+      "count": 1
+     },
+     0.15
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.NORMAL",
+    "FLOWERING": "Flowering.FAST"
+   },
+   "mutations": [
+    {
+     "a": "DILIGENT",
+     "b": "UNWEARY",
+     "chance": 8,
+     "restrict": []
+    }
+   ],
+   "haseffect": true
+  },
+  {
+   "enum": "STEADFAST",
+   "class": "BeeDefinition$11",
+   "branch": "HEROIC",
+   "binomial": "legio",
+   "dominant": false,
+   "primary": 5057301,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "COCOA",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.NORMAL",
+    "NOCTURNAL": 1,
+    "CAVE_DWELLING": 1
+   },
+   "mutations": [],
+   "haseffect": true
+  },
+  {
+   "enum": "VALIANT",
+   "class": "BeeDefinition$12",
+   "branch": "HEROIC",
+   "binomial": "centurio",
+   "dominant": true,
+   "primary": 6450141,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "COCOA",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [
+    [
+     {
+      "stack": "Items.field_151102_aT",
+      "count": 1,
+      "meta": 0
+     },
+     0.15
+    ]
+   ],
+   "alleles": {
+    "SPEED": "Speed.SLOW",
+    "LIFESPAN": "Lifespan.LONG",
+    "NOCTURNAL": 1,
+    "CAVE_DWELLING": 1
+   },
+   "mutations": []
+  },
+  {
+   "enum": "HEROIC",
+   "class": "BeeDefinition$13",
+   "branch": "HEROIC",
+   "binomial": "kraphti",
+   "dominant": false,
+   "primary": 11785700,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "COCOA",
+      "count": 1
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOW",
+    "LIFESPAN": "Lifespan.LONG",
+    "NOCTURNAL": 1,
+    "CAVE_DWELLING": 1,
+    "EFFECT": "AlleleEffect.effectHeroic"
+   },
+   "mutations": [
+    {
+     "a": "STEADFAST",
+     "b": "VALIANT",
+     "chance": 6,
+     "restrict": [
+      [
+       "restrictBiomeType",
+       "['Type.FOREST']"
+      ]
+     ]
+    }
+   ],
+   "haseffect": true
+  },
+  {
+   "enum": "SINISTER",
+   "class": "BeeDefinition$14",
+   "branch": "INFERNAL",
+   "binomial": "caecus",
+   "dominant": false,
+   "primary": 11785700,
+   "secondary": 10101539,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SIMMERING",
+      "count": 1
+     },
+     0.45
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.NORMAL",
+    "EFFECT": "AlleleEffect.effectAggressive"
+   },
+   "mutations": [],
+   "temperature": "EnumTemperature.HELLISH",
+   "humidity": "EnumHumidity.ARID",
+   "partial": [
+    "registerMutations"
+   ]
+  },
+  {
+   "enum": "FIENDISH",
+   "class": "BeeDefinition$15",
+   "branch": "INFERNAL",
+   "binomial": "diabolus",
+   "dominant": true,
+   "primary": 14139109,
+   "secondary": 10101539,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SIMMERING",
+      "count": 1
+     },
+     0.55
+    ],
+    [
+     {
+      "call": "getItemStack",
+      "args": [],
+      "recv": "ItemRegistryCore.ash"
+     },
+     0.15
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.LONG",
+    "EFFECT": "AlleleEffect.effectAggressive"
+   },
+   "mutations": [],
+   "temperature": "EnumTemperature.HELLISH",
+   "humidity": "EnumHumidity.ARID",
+   "partial": [
+    "registerMutations"
+   ]
+  },
+  {
+   "enum": "DEMONIC",
+   "class": "BeeDefinition$16",
+   "branch": "INFERNAL",
+   "binomial": "draco",
+   "dominant": false,
+   "primary": 16049152,
+   "secondary": 10101539,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SIMMERING",
+      "count": 1
+     },
+     0.45
+    ],
+    [
+     {
+      "stack": "Items.field_151114_aO",
+      "count": 1,
+      "meta": 0
+     },
+     0.15
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.LONGER",
+    "EFFECT": "AlleleEffect.effectIgnition"
+   },
+   "mutations": [
+    {
+     "a": "SINISTER",
+     "b": "FIENDISH",
+     "chance": 25,
+     "restrict": [
+      [
+       "restrictBiomeType",
+       "['Type.NETHER']"
+      ]
+     ]
+    }
+   ],
+   "haseffect": true,
+   "temperature": "EnumTemperature.HELLISH",
+   "humidity": "EnumHumidity.ARID"
+  },
+  {
+   "enum": "MODEST",
+   "class": "BeeDefinition$17",
+   "branch": "AUSTERE",
+   "binomial": "modicus",
+   "dominant": false,
+   "primary": 12959366,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "PARCHED",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT"
+   },
+   "mutations": [],
+   "temperature": "EnumTemperature.HOT",
+   "humidity": "EnumHumidity.ARID"
+  },
+  {
+   "enum": "FRUGAL",
+   "class": "BeeDefinition$18",
+   "branch": "AUSTERE",
+   "binomial": "permodestus",
+   "dominant": true,
+   "primary": 15260849,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "PARCHED",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.LONG"
+   },
+   "mutations": [
+    {
+     "a": "MODEST",
+     "b": "SINISTER",
+     "chance": 16,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.HOT",
+       "EnumTemperature.HELLISH"
+      ],
+      [
+       "restrictHumidity",
+       "EnumHumidity.ARID"
+      ]
+     ]
+    },
+    {
+     "a": "MODEST",
+     "b": "FIENDISH",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.HOT",
+       "EnumTemperature.HELLISH"
+      ],
+      [
+       "restrictHumidity",
+       "EnumHumidity.ARID"
+      ]
+     ]
+    }
+   ],
+   "temperature": "EnumTemperature.HOT",
+   "humidity": "EnumHumidity.ARID"
+  },
+  {
+   "enum": "AUSTERE",
+   "class": "BeeDefinition$19",
+   "branch": "AUSTERE",
+   "binomial": "correpere",
+   "dominant": false,
+   "primary": 16775874,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "PARCHED",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "POWDERY",
+      "count": 1
+     },
+     0.5
+    ]
+   ],
+   "alleles": {
+    "SPEED": "Speed.SLOWEST",
+    "LIFESPAN": "Lifespan.LONGER",
+    "TEMPERATURE_TOLERANCE": "Tolerance.DOWN_2",
+    "EFFECT": "AlleleEffect.effectCreeper"
+   },
+   "mutations": [
+    {
+     "a": "MODEST",
+     "b": "FRUGAL",
+     "chance": 8,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.HOT",
+       "EnumTemperature.HELLISH"
+      ],
+      [
+       "restrictHumidity",
+       "EnumHumidity.ARID"
+      ]
+     ]
+    }
+   ],
+   "haseffect": true,
+   "temperature": "EnumTemperature.HOT",
+   "humidity": "EnumHumidity.ARID"
+  },
+  {
+   "enum": "TROPICAL",
+   "class": "BeeDefinition$20",
+   "branch": "TROPICAL",
+   "binomial": "mendelia",
+   "dominant": false,
+   "primary": 3637280,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SILKY",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT"
+   },
+   "mutations": [],
+   "temperature": "EnumTemperature.WARM",
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "EXOTIC",
+   "class": "BeeDefinition$21",
+   "branch": "TROPICAL",
+   "binomial": "darwini",
+   "dominant": true,
+   "primary": 3164419,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SILKY",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.LONG"
+   },
+   "mutations": [
+    {
+     "a": "AUSTERE",
+     "b": "TROPICAL",
+     "chance": 12,
+     "restrict": []
+    }
+   ],
+   "temperature": "EnumTemperature.WARM",
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "EDENIC",
+   "class": "BeeDefinition$22",
+   "branch": "TROPICAL",
+   "binomial": "humboldti",
+   "dominant": false,
+   "primary": 3751181,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SILKY",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWEST",
+    "LIFESPAN": "Lifespan.LONGER",
+    "TEMPERATURE_TOLERANCE": "Tolerance.BOTH_2",
+    "EFFECT": "AlleleEffect.effectExploration"
+   },
+   "mutations": [
+    {
+     "a": "EXOTIC",
+     "b": "TROPICAL",
+     "chance": 8,
+     "restrict": []
+    }
+   ],
+   "haseffect": true,
+   "temperature": "EnumTemperature.WARM",
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "ENDED",
+   "class": "BeeDefinition$23",
+   "branch": "END",
+   "binomial": "notchi",
+   "dominant": false,
+   "primary": 14711290,
+   "secondary": 14278302,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MYSTERIOUS",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {},
+   "mutations": [],
+   "temperature": "EnumTemperature.COLD"
+  },
+  {
+   "enum": "SPECTRAL",
+   "class": "BeeDefinition$24",
+   "branch": "END",
+   "binomial": "idolum",
+   "dominant": true,
+   "primary": 11111405,
+   "secondary": 14278302,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MYSTERIOUS",
+      "count": 1
+     },
+     0.5
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "EFFECT": "AlleleEffect.effectReanimation"
+   },
+   "mutations": [
+    {
+     "a": "HERMITIC",
+     "b": "ENDED",
+     "chance": 4,
+     "restrict": []
+    }
+   ],
+   "temperature": "EnumTemperature.COLD"
+  },
+  {
+   "enum": "PHANTASMAL",
+   "class": "BeeDefinition$25",
+   "branch": "END",
+   "binomial": "lemur",
+   "dominant": false,
+   "primary": 13369594,
+   "secondary": 14278302,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MYSTERIOUS",
+      "count": 1
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWEST",
+    "LIFESPAN": "Lifespan.LONGEST",
+    "EFFECT": "AlleleEffect.effectResurrection"
+   },
+   "mutations": [
+    {
+     "a": "SPECTRAL",
+     "b": "ENDED",
+     "chance": 2,
+     "restrict": []
+    }
+   ],
+   "haseffect": true,
+   "temperature": "EnumTemperature.COLD"
+  },
+  {
+   "enum": "WINTRY",
+   "class": "BeeDefinition$26",
+   "branch": "FROZEN",
+   "binomial": "brumalis",
+   "dominant": false,
+   "primary": 10551240,
+   "secondary": 14349811,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "FROZEN",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT",
+    "FERTILITY": "Fertility.MAXIMUM"
+   },
+   "mutations": [],
+   "temperature": "EnumTemperature.ICY"
+  },
+  {
+   "enum": "ICY",
+   "class": "BeeDefinition$27",
+   "branch": "FROZEN",
+   "binomial": "coagulis",
+   "dominant": true,
+   "primary": 10551295,
+   "secondary": 14349811,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "FROZEN",
+      "count": 1
+     },
+     0.2
+    ],
+    [
+     {
+      "call": "getIceShard",
+      "args": [
+       "1"
+      ],
+      "recv": "ItemRegistryCore.craftingMaterial"
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOW",
+    "LIFESPAN": "Lifespan.SHORT"
+   },
+   "mutations": [
+    {
+     "a": "INDUSTRIOUS",
+     "b": "WINTRY",
+     "chance": 12,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.ICY",
+       "EnumTemperature.COLD"
+      ]
+     ]
+    }
+   ],
+   "temperature": "EnumTemperature.ICY"
+  },
+  {
+   "enum": "GLACIAL",
+   "class": "BeeDefinition$28",
+   "branch": "FROZEN",
+   "binomial": "glacialis",
+   "dominant": false,
+   "primary": 15728639,
+   "secondary": 14349811,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "FROZEN",
+      "count": 1
+     },
+     0.2
+    ],
+    [
+     {
+      "call": "getIceShard",
+      "args": [
+       "1"
+      ],
+      "recv": "ItemRegistryCore.craftingMaterial"
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORT"
+   },
+   "mutations": [
+    {
+     "a": "ICY",
+     "b": "WINTRY",
+     "chance": 8,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.ICY",
+       "EnumTemperature.COLD"
+      ]
+     ]
+    }
+   ],
+   "temperature": "EnumTemperature.ICY",
+   "haseffect": true
+  },
+  {
+   "enum": "VINDICTIVE",
+   "class": "BeeDefinition$29",
+   "branch": "VENGEFUL",
+   "binomial": "ultio",
+   "dominant": false,
+   "primary": 15400947,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "IRRADIATED",
+      "count": 1
+     },
+     0.25
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.NORMAL"
+   },
+   "mutations": [
+    {
+     "a": "MONASTIC",
+     "b": "DEMONIC",
+     "chance": 4,
+     "restrict": [],
+     "secret": true
+    }
+   ],
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "VENGEFUL",
+   "class": "BeeDefinition$30",
+   "branch": "VENGEFUL",
+   "binomial": "punire",
+   "dominant": false,
+   "primary": 12770816,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "IRRADIATED",
+      "count": 1
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.NORMAL",
+    "LIFESPAN": "Lifespan.LONGER"
+   },
+   "mutations": [
+    {
+     "a": "DEMONIC",
+     "b": "VINDICTIVE",
+     "chance": 8,
+     "restrict": [],
+     "secret": true
+    },
+    {
+     "a": "MONASTIC",
+     "b": "VINDICTIVE",
+     "chance": 8,
+     "restrict": [],
+     "secret": true
+    }
+   ],
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "AVENGING",
+   "class": "BeeDefinition$31",
+   "branch": "VENGEFUL",
+   "binomial": "hostimentum",
+   "dominant": false,
+   "primary": 14548736,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "IRRADIATED",
+      "count": 1
+     },
+     0.4
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOWEST",
+    "LIFESPAN": "Lifespan.LONGEST"
+   },
+   "mutations": [
+    {
+     "a": "VENGEFUL",
+     "b": "VINDICTIVE",
+     "chance": 4,
+     "restrict": []
+    }
+   ],
+   "haseffect": true,
+   "isnotcounted": true
+  },
+  {
+   "enum": "LEPORINE",
+   "class": "BeeDefinition$32",
+   "branch": "FESTIVE",
+   "binomial": "lepus",
+   "dominant": false,
+   "primary": 16711567,
+   "secondary": 3987287,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "SILKY",
+      "count": 1
+     },
+     0.3
+    ],
+    [
+     {
+      "stack": "Items.field_151110_aK",
+      "count": 1,
+      "meta": 0
+     },
+     0.1
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "EFFECT": "AlleleEffect.effectFestiveEaster"
+   },
+   "mutations": [
+    {
+     "a": "MEADOWS",
+     "b": "FOREST",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictDateRange",
+       "3",
+       "29",
+       "4",
+       "15"
+      ]
+     ],
+     "secret": true
+    }
+   ],
+   "haseffect": true,
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "MERRY",
+   "class": "BeeDefinition$33",
+   "branch": "FESTIVE",
+   "binomial": "feliciter",
+   "dominant": false,
+   "primary": 16777215,
+   "secondary": 13893632,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "FROZEN",
+      "count": 1
+     },
+     0.3
+    ],
+    [
+     {
+      "call": "getIceShard",
+      "args": [
+       "1"
+      ],
+      "recv": "ItemRegistryCore.craftingMaterial"
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "NOCTURNAL": 1,
+    "EFFECT": "AlleleEffect.effectSnowing"
+   },
+   "mutations": [
+    {
+     "a": "WINTRY",
+     "b": "FOREST",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictDateRange",
+       "12",
+       "21",
+       "12",
+       "27"
+      ]
+     ],
+     "secret": true
+    }
+   ],
+   "temperature": "EnumTemperature.ICY",
+   "haseffect": true,
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "TIPSY",
+   "class": "BeeDefinition$34",
+   "branch": "FESTIVE",
+   "binomial": "ebrius",
+   "dominant": false,
+   "primary": 16777215,
+   "secondary": 12720620,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "FROZEN",
+      "count": 1
+     },
+     0.3
+    ],
+    [
+     {
+      "call": "getIceShard",
+      "args": [
+       "1"
+      ],
+      "recv": "ItemRegistryCore.craftingMaterial"
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "NOCTURNAL": 1,
+    "EFFECT": "AlleleEffect.effectDrunkard"
+   },
+   "mutations": [
+    {
+     "a": "WINTRY",
+     "b": "MEADOWS",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictDateRange",
+       "12",
+       "27",
+       "1",
+       "2"
+      ]
+     ],
+     "secret": true
+    }
+   ],
+   "temperature": "EnumTemperature.ICY",
+   "haseffect": true,
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "TRICKY",
+   "class": "BeeDefinition$35",
+   "branch": "FESTIVE",
+   "binomial": "libita",
+   "dominant": false,
+   "primary": 4800827,
+   "secondary": 16738816,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "HONEY",
+      "count": 1
+     },
+     0.4
+    ],
+    [
+     {
+      "stack": "Items.field_151106_aX",
+      "count": 1,
+      "meta": 0
+     },
+     0.15
+    ]
+   ],
+   "specialties": [
+    [
+     {
+      "stack": "Items.field_151144_bL",
+      "count": 1,
+      "meta": 0
+     },
+     0.02
+    ],
+    [
+     {
+      "stack": "Items.field_151144_bL",
+      "count": 1,
+      "meta": 2
+     },
+     0.02
+    ],
+    [
+     {
+      "stack": "Items.field_151144_bL",
+      "count": 1,
+      "meta": 3
+     },
+     0.02
+    ],
+    [
+     {
+      "stack": "Items.field_151144_bL",
+      "count": 1,
+      "meta": 4
+     },
+     0.02
+    ]
+   ],
+   "alleles": {
+    "NOCTURNAL": 1,
+    "TOLERANT_FLYER": 1,
+    "FLOWER_PROVIDER": "Flowers.GOURD"
+   },
+   "mutations": [
+    {
+     "a": "SINISTER",
+     "b": "COMMON",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictDateRange",
+       "10",
+       "15",
+       "11",
+       "3"
+      ]
+     ],
+     "secret": true
+    }
+   ],
+   "haseffect": true,
+   "isnotcounted": true,
+   "issecret": true
+  },
+  {
+   "enum": "RURAL",
+   "class": "BeeDefinition$36",
+   "branch": "AGRARIAN",
+   "binomial": "rustico",
+   "dominant": false,
+   "primary": 16711567,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "WHEATEN",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "specialties": [],
+   "alleles": {},
+   "mutations": [
+    {
+     "a": "MEADOWS",
+     "b": "DILIGENT",
+     "chance": 12,
+     "restrict": [
+      [
+       "restrictBiomeType",
+       "['Type.PLAINS']"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "enum": "FARMERLY",
+   "class": "BeeDefinition$37",
+   "branch": "AGRARIAN",
+   "binomial": "arator",
+   "dominant": true,
+   "primary": 13866792,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "WHEATEN",
+      "count": 1
+     },
+     0.27
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOW",
+    "TERRITORY": "Territory.LARGE"
+   },
+   "mutations": [
+    {
+     "a": "RURAL",
+     "b": "UNWEARY",
+     "chance": 10,
+     "restrict": [
+      [
+       "restrictBiomeType",
+       "['Type.PLAINS']"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "enum": "AGRARIAN",
+   "class": "BeeDefinition$38",
+   "branch": "AGRARIAN",
+   "binomial": "arator",
+   "dominant": true,
+   "primary": 16763509,
+   "secondary": 16769095,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "WHEATEN",
+      "count": 1
+     },
+     0.35
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "SPEED": "Speed.SLOW",
+    "HUMIDITY_TOLERANCE": "Tolerance.BOTH_2",
+    "EFFECT": "AlleleEffect.effectFertile",
+    "TERRITORY": "Territory.LARGE"
+   },
+   "mutations": [
+    {
+     "a": "FARMERLY",
+     "b": "INDUSTRIOUS",
+     "chance": 6,
+     "restrict": [
+      [
+       "restrictBiomeType",
+       "['Type.PLAINS']"
+      ]
+     ]
+    }
+   ],
+   "haseffect": true
+  },
+  {
+   "enum": "MARSHY",
+   "class": "BeeDefinition$39",
+   "branch": "BOGGY",
+   "binomial": "adorasti",
+   "dominant": true,
+   "primary": 5531174,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MOSSY",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [],
+   "alleles": {},
+   "mutations": [],
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "MIRY",
+   "class": "BeeDefinition$40",
+   "branch": "BOGGY",
+   "binomial": "humidium",
+   "dominant": true,
+   "primary": 9613122,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MOSSY",
+      "count": 1
+     },
+     0.36
+    ]
+   ],
+   "specialties": [],
+   "alleles": {
+    "FERTILITY": "Fertility.MAXIMUM",
+    "TOLERANT_FLYER": 1,
+    "NOCTURNAL": 1
+   },
+   "mutations": [
+    {
+     "a": "MARSHY",
+     "b": "NOBLE",
+     "chance": 15,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.WARM"
+      ],
+      [
+       "restrictHumidity",
+       "EnumHumidity.DAMP"
+      ]
+     ]
+    }
+   ],
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "BOGGY",
+   "class": "BeeDefinition$41",
+   "branch": "BOGGY",
+   "binomial": "paluster",
+   "dominant": true,
+   "primary": 6916424,
+   "secondary": 16768022,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MOSSY",
+      "count": 1
+     },
+     0.39
+    ]
+   ],
+   "specialties": [
+    [
+     {
+      "call": "getItemStack",
+      "args": [],
+      "recv": "ItemRegistryCore.peat"
+     },
+     0.08
+    ]
+   ],
+   "alleles": {
+    "TOLERANT_FLYER": 1,
+    "NOCTURNAL": 1,
+    "EFFECT": "AlleleEffect.effectMycophilic",
+    "TERRITORY": "Territory.LARGER"
+   },
+   "mutations": [
+    {
+     "a": "MARSHY",
+     "b": "MIRY",
+     "chance": 9,
+     "restrict": [
+      [
+       "restrictTemperature",
+       "EnumTemperature.WARM"
+      ],
+      [
+       "restrictHumidity",
+       "EnumHumidity.DAMP"
+      ]
+     ]
+    }
+   ],
+   "humidity": "EnumHumidity.DAMP"
+  },
+  {
+   "enum": "MONASTIC",
+   "class": "BeeDefinition$42",
+   "branch": "MONASTIC",
+   "binomial": "monachus",
+   "dominant": false,
+   "primary": 4339484,
+   "secondary": 16775094,
+   "products": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "WHEATEN",
+      "count": 1
+     },
+     0.3
+    ]
+   ],
+   "specialties": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MELLOW",
+      "count": 1
+     },
+     0.1
+    ]
+   ],
+   "alleles": {},
+   "mutations": [],
+   "jubilance": "{'new': 'JubilanceProviderHermit', 'args': []}"
+  },
+  {
+   "enum": "SECLUDED",
+   "class": "BeeDefinition$43",
+   "branch": "MONASTIC",
+   "binomial": "contractus",
+   "dominant": true,
+   "primary": 8087092,
+   "secondary": 16775094,
+   "products": [],
+   "specialties": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MELLOW",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "alleles": {
+    "FLOWERING": "Flowering.FASTEST"
+   },
+   "mutations": [
+    {
+     "a": "MONASTIC",
+     "b": "AUSTERE",
+     "chance": 12,
+     "restrict": []
+    }
+   ],
+   "jubilance": "{'new': 'JubilanceProviderHermit', 'args': []}"
+  },
+  {
+   "enum": "HERMITIC",
+   "class": "BeeDefinition$44",
+   "branch": "MONASTIC",
+   "binomial": "anachoreta",
+   "dominant": false,
+   "primary": 16766060,
+   "secondary": 16775094,
+   "products": [],
+   "specialties": [
+    [
+     {
+      "item": "ItemHoneycomb",
+      "kind": "MELLOW",
+      "count": 1
+     },
+     0.2
+    ]
+   ],
+   "alleles": {
+    "FLOWERING": "Flowering.FASTEST",
+    "EFFECT": "AlleleEffect.effectRepulsion"
+   },
+   "mutations": [
+    {
+     "a": "MONASTIC",
+     "b": "SECLUDED",
+     "chance": 8,
+     "restrict": []
+    }
+   ],
+   "jubilance": "{'new': 'JubilanceProviderHermit', 'args': []}",
+   "haseffect": true
+  }
+ ],
+ "branches": [
+  {
+   "enum": "INFERNAL",
+   "class": "BeeBranchDefinition$1",
+   "scientific": "Diapis",
+   "alleles": {
+    "TEMPERATURE_TOLERANCE": "Tolerance.DOWN_2",
+    "NOCTURNAL": 1,
+    "FLOWER_PROVIDER": "Flowers.NETHER",
+    "FLOWERING": "Flowering.AVERAGE"
+   }
+  },
+  {
+   "enum": "AUSTERE",
+   "class": "BeeBranchDefinition$2",
+   "scientific": "Modapis",
+   "alleles": {
+    "TEMPERATURE_TOLERANCE": "Tolerance.BOTH_1",
+    "HUMIDITY_TOLERANCE": "Tolerance.DOWN_1",
+    "NOCTURNAL": 1,
+    "FLOWER_PROVIDER": "Flowers.CACTI"
+   }
+  },
+  {
+   "enum": "TROPICAL",
+   "class": "BeeBranchDefinition$3",
+   "scientific": "Caldapis",
+   "alleles": {
+    "TEMPERATURE_TOLERANCE": "Tolerance.UP_1",
+    "HUMIDITY_TOLERANCE": "Tolerance.UP_1",
+    "FLOWER_PROVIDER": "Flowers.JUNGLE",
+    "EFFECT": "AlleleEffect.effectMiasmic"
+   }
+  },
+  {
+   "enum": "END",
+   "class": "BeeBranchDefinition$4",
+   "scientific": "Finapis",
+   "alleles": {
+    "FERTILITY": "Fertility.LOW",
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.LONGER",
+    "TEMPERATURE_TOLERANCE": "Tolerance.UP_1",
+    "TERRITORY": "Territory.LARGE",
+    "FLOWER_PROVIDER": "Flowers.END",
+    "NOCTURNAL": 1,
+    "EFFECT": "AlleleEffect.effectMisanthrope"
+   }
+  },
+  {
+   "enum": "FROZEN",
+   "class": "BeeBranchDefinition$5",
+   "scientific": "Coagapis",
+   "alleles": {
+    "TEMPERATURE_TOLERANCE": "Tolerance.UP_1",
+    "HUMIDITY_TOLERANCE": "Tolerance.BOTH_1",
+    "FLOWER_PROVIDER": "Flowers.SNOW",
+    "EFFECT": "AlleleEffect.effectGlacial"
+   }
+  },
+  {
+   "enum": "VENGEFUL",
+   "class": "BeeBranchDefinition$6",
+   "scientific": "Punapis",
+   "alleles": {
+    "TERRITORY": "Territory.LARGEST",
+    "EFFECT": "AlleleEffect.effectRadioactive"
+   }
+  },
+  {
+   "enum": "FESTIVE",
+   "class": "BeeBranchDefinition$7",
+   "scientific": "Festapis",
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "TEMPERATURE_TOLERANCE": "Tolerance.BOTH_2",
+    "HUMIDITY_TOLERANCE": "Tolerance.BOTH_1",
+    "LIFESPAN": "Lifespan.NORMAL"
+   }
+  },
+  {
+   "enum": "AGRARIAN",
+   "class": "BeeBranchDefinition$8",
+   "scientific": "Rustapis",
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.SHORTER",
+    "FLOWER_PROVIDER": "Flowers.WHEAT",
+    "FLOWERING": "Flowering.FASTER"
+   }
+  },
+  {
+   "enum": "BOGGY",
+   "class": "BeeBranchDefinition$9",
+   "scientific": "Paludapis",
+   "alleles": {
+    "FLOWER_PROVIDER": "Flowers.MUSHROOMS",
+    "FLOWERING": "Flowering.SLOWER",
+    "TEMPERATURE_TOLERANCE": "Tolerance.BOTH_1"
+   }
+  },
+  {
+   "enum": "MONASTIC",
+   "class": "BeeBranchDefinition$10",
+   "scientific": "Monapis",
+   "alleles": {
+    "SPEED": "Speed.SLOWER",
+    "LIFESPAN": "Lifespan.LONG",
+    "FERTILITY": "Fertility.LOW",
+    "FLOWERING": "Flowering.FASTER",
+    "HUMIDITY_TOLERANCE": "Tolerance.BOTH_1",
+    "TEMPERATURE_TOLERANCE": "Tolerance.BOTH_1",
+    "CAVE_DWELLING": 1,
+    "FLOWER_PROVIDER": "Flowers.WHEAT"
+   }
+  }
+ ],
+ "default": {
+  "SPEED": "Speed.SLOWEST",
+  "LIFESPAN": "Lifespan.SHORTER",
+  "FERTILITY": "Fertility.NORMAL",
+  "TEMPERATURE_TOLERANCE": "Tolerance.NONE",
+  "NOCTURNAL": 0,
+  "HUMIDITY_TOLERANCE": "Tolerance.NONE",
+  "TOLERANT_FLYER": 0,
+  "CAVE_DWELLING": 0,
+  "FLOWER_PROVIDER": "Flowers.VANILLA",
+  "FLOWERING": "Flowering.SLOWEST",
+  "TERRITORY": "Territory.AVERAGE",
+  "EFFECT": "AlleleEffect.effectNone"
+ },
+ "alleles": {
+  "Speed": {
+   "SLOWEST": [
+    0.3,
+    1
+   ],
+   "SLOWER": [
+    0.6,
+    1
+   ],
+   "SLOW": [
+    0.8,
+    1
+   ],
+   "NORMAL": [
+    1.0
+   ],
+   "FAST": [
+    1.2,
+    1
+   ],
+   "FASTER": [
+    1.4
+   ],
+   "FASTEST": [
+    1.7
+   ]
+  },
+  "Lifespan": {
+   "SHORTEST": [
+    10
+   ],
+   "SHORTER": [
+    20,
+    1
+   ],
+   "SHORT": [
+    30,
+    1
+   ],
+   "SHORTENED": [
+    35,
+    1
+   ],
+   "NORMAL": [
+    40
+   ],
+   "ELONGATED": [
+    45,
+    1
+   ],
+   "LONG": [
+    50
+   ],
+   "LONGER": [
+    60
+   ],
+   "LONGEST": [
+    70
+   ]
+  },
+  "Fertility": {
+   "LOW": [
+    1,
+    1
+   ],
+   "NORMAL": [
+    2,
+    1
+   ],
+   "HIGH": [
+    3
+   ],
+   "MAXIMUM": [
+    4
+   ]
+  },
+  "Flowering": {
+   "SLOWEST": [
+    5,
+    1
+   ],
+   "SLOWER": [
+    10
+   ],
+   "SLOW": [
+    15
+   ],
+   "AVERAGE": [
+    20
+   ],
+   "FAST": [
+    25
+   ],
+   "FASTER": [
+    30
+   ],
+   "FASTEST": [
+    35
+   ],
+   "MAXIMUM": [
+    99,
+    1
+   ]
+  },
+  "Territory": {
+   "AVERAGE": [
+    9,
+    6,
+    9
+   ],
+   "LARGE": [
+    11,
+    8,
+    11
+   ],
+   "LARGER": [
+    13,
+    12,
+    13
+   ],
+   "LARGEST": [
+    15,
+    13,
+    15
+   ]
+  },
+  "Tolerance": {
+   "NONE": [],
+   "BOTH_1": [
+    1
+   ],
+   "BOTH_2": [],
+   "BOTH_3": [],
+   "BOTH_4": [],
+   "BOTH_5": [],
+   "UP_1": [
+    1
+   ],
+   "UP_2": [],
+   "UP_3": [],
+   "UP_4": [],
+   "UP_5": [],
+   "DOWN_1": [
+    1
+   ],
+   "DOWN_2": [],
+   "DOWN_3": [],
+   "DOWN_4": [],
+   "DOWN_5": []
+  }
+ },
+ "items": {
+  "EnumHoneyComb": {
+   "HONEY": [
+    15258986,
+    16752939
+   ],
+   "COCOA": [
+    6766614,
+    16758315,
+    1
+   ],
+   "SIMMERING": [
+    9967897,
+    16758315
+   ],
+   "STRINGY": [
+    13155943,
+    12429630
+   ],
+   "FROZEN": [
+    16383999,
+    10551295
+   ],
+   "DRIPPING": [
+    14448147,
+    16776960
+   ],
+   "SILKY": [
+    5277959,
+    14548736
+   ],
+   "PARCHED": [
+    14466579,
+    16776960
+   ],
+   "MYSTERIOUS": [
+    1447446,
+    14719487,
+    1
+   ],
+   "IRRADIATED": [
+    15400947,
+    15662848,
+    1
+   ],
+   "POWDERY": [
+    15000804,
+    16777215,
+    1
+   ],
+   "REDDENED": [
+    4915200,
+    6422759,
+    1
+   ],
+   "DARKENED": [
+    3487029,
+    3402699,
+    1
+   ],
+   "OMEGA": [
+    1644825,
+    7196662,
+    1
+   ],
+   "WHEATEN": [
+    16711567,
+    16777215,
+    1
+   ],
+   "MOSSY": [
+    2765587,
+    8296761
+   ],
+   "MELLOW": [
+    8937472,
+    16775520
+   ]
+  },
+  "EnumPollenCluster": {
+   "NORMAL": [
+    10652197,
+    10652197
+   ],
+   "CRYSTALLINE": [
+    16777215,
+    12975871
+   ]
+  },
+  "EnumPropolis": {
+   "NORMAL": [
+    12956238
+   ],
+   "STICKY": [
+    13012567
+   ],
+   "PULSATING": [
+    2936241,
+    1
+   ],
+   "SILKY": [
+    14548736
+   ]
+  },
+  "EnumHoneyDrop": {
+   "HONEY": [
+    15512621,
+    15255572
+   ],
+   "CHARGED": [
+    8389893,
+    10225415,
+    1
+   ],
+   "OMEGA": [
+    1644825,
+    4885671,
+    1
+   ]
+  }
+ }
+}
