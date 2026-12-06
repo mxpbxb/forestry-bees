@@ -525,6 +525,13 @@ shapeless("minecraft:glistering_melon_slice", [P + "honey_drop", P + "honeydew",
 shaped("beealyzer", ["X#X", "X#X", "RDR"], {"X": "minecraft:glass_pane", "#": "minecraft:iron_ingot", "R": "minecraft:redstone", "D": "minecraft:diamond"})
 # Forestry's silk wisps were woven in its carpenter; here three make a string.
 shapeless("minecraft:string", [P + "silk_wisp"] * 3, name="string_from_silk_wisps")
+# Not Forestry's: the way to vanilla's honey, honeycomb and candles (and so honey blocks,
+# honeycomb blocks, beehives and waxed copper) from the bees' products.
+shapeless("minecraft:honey_bottle", [P + "honey_drop"] * 4 + ["minecraft:glass_bottle"], name="honey_bottle_from_drops")
+shapeless("minecraft:honey_bottle", [P + "honey_pot", "minecraft:glass_bottle"], name="honey_bottle_from_honey_pot")
+shapeless("minecraft:honeycomb", [f"#{NS}:combs"], name="honeycomb_from_comb")
+shapeless("minecraft:honeycomb", [P + "beeswax"] * 2, name="honeycomb_from_beeswax")
+shapeless("minecraft:candle", [P + "beeswax", "minecraft:string"], name="candle_from_beeswax")
 
 SYNCED = ["minecraft:crafting_shaped", "minecraft:crafting_shapeless", "minecraft:crafting_transmute",
           "minecraft:smelting", "minecraft:blasting", "minecraft:smoking", "minecraft:campfire_cooking",

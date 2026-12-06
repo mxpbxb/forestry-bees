@@ -27,6 +27,9 @@ ported to Horizon as an SDK native mod, with Forestry's own textures.
 - Products: the 17 combs, honey drops, honeydew, royal jelly, beeswax, refractory wax, pollen,
   propolis, wax capsules, honey pots, honeyed slices, ambrosia, phosphor, silk wisps, peat, ash and
   ice shards, with Forestry's crafting recipes for them.
+- **Vanilla honey** (not Forestry's): four honey drops and a glass bottle, or a honey pot and a
+  glass bottle, make a honey bottle; any comb makes a honeycomb, and so do two beeswax; beeswax
+  and string make a candle. The Centrifuge also spins vanilla honeycomb and honey bottles.
 - Steadfast drones in dungeon chests, and the naturalist's bees, scoop and combs in village houses.
 
 ## What is not ported
