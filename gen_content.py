@@ -440,55 +440,163 @@ copy(ART / "gui" / "apiary.png", oa / "textures" / "gui" / "apiary.png")
 copy(ART / "gui" / "centrifugesocket.png", oa / "textures" / "gui" / "centrifuge.png")
 
 # ---- Worldgen: Forestry's hives (HiveDescription), each a single block, under tree leaves or
-# on the ground of their biomes. Forestry tried genChance in 128 per chunk; these are the same
-# odds as a rarity filter. ----
+# on the ground of their biomes. Forestry tried genChance in 128 per chunk (3, 1, 1, 4, 4, 2, 2);
+# these are tried about four times as often. ----
 LEAF_HIVE = [{"type": "minecraft:heightmap", "heightmap": "MOTION_BLOCKING"},
-             {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 12,
+             {"type": "minecraft:environment_scan", "direction_of_search": "down", "max_steps": 24,
               "target_condition": {"type": "minecraft:all_of", "predicates": [
                   {"type": "minecraft:matching_blocks", "blocks": "minecraft:air"},
                   {"type": "minecraft:matching_block_tag", "tag": "minecraft:leaves", "offset": [0, 1, 0]}]}}]
 
 
-def ground(blocks, heightmap="WORLD_SURFACE_WG"):
+def ground(blocks, tags=(), heightmap="WORLD_SURFACE_WG"):
     return [{"type": "minecraft:heightmap", "heightmap": heightmap},
             {"type": "minecraft:block_predicate_filter", "predicate": {"type": "minecraft:all_of", "predicates": [
-                {"type": "minecraft:matching_blocks", "blocks": ["minecraft:air", "minecraft:snow", "minecraft:short_grass"]},
-                {"type": "minecraft:matching_blocks", "blocks": blocks, "offset": [0, -1, 0]}]}}]
+                {"type": "minecraft:matching_blocks", "blocks": ["minecraft:air", "minecraft:snow", "minecraft:short_grass", "minecraft:fern",
+                                                               "minecraft:leaf_litter", "minecraft:short_dry_grass"]},
+                {"type": "minecraft:any_of", "predicates": [
+                    {"type": "minecraft:matching_blocks", "blocks": blocks, "offset": [0, -1, 0]}]
+                    + [{"type": "minecraft:matching_block_tag", "tag": t, "offset": [0, -1, 0]} for t in tags]}]}}]
 
 
 DIRT = ["minecraft:dirt", "minecraft:grass_block", "minecraft:podzol", "minecraft:coarse_dirt"]
+SOIL = ["minecraft:dirt", "minecraft:grass_blocks"]
 WORLDGEN = [
-    # hive, Forestry's chance in 128, placement, biomes
-    ("forest_hive", 3, LEAF_HIVE, ["minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest",
+    # hive, one try in so many chunks, placement, biomes
+    ("forest_hive", 10, LEAF_HIVE, ["minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest",
                                    "minecraft:old_growth_birch_forest", "minecraft:dark_forest", "minecraft:taiga",
                                    "minecraft:old_growth_pine_taiga", "minecraft:old_growth_spruce_taiga",
                                    "minecraft:windswept_forest"]),
-    ("meadows_hive", 1, ground(DIRT), ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow",
+    ("meadows_hive", 24, ground(DIRT, SOIL), ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow",
                                        "minecraft:flower_forest", "minecraft:cherry_grove"]),
-    ("modest_hive", 1, ground(DIRT + ["minecraft:sand", "minecraft:red_sand", "minecraft:sandstone",
-                                      "minecraft:red_sandstone", "minecraft:terracotta"]),
+    ("modest_hive", 24, ground(DIRT + ["minecraft:sand", "minecraft:red_sand", "minecraft:sandstone",
+                                      "minecraft:red_sandstone", "minecraft:terracotta"], SOIL + ["minecraft:sand"]),
      ["minecraft:desert", "minecraft:savanna", "minecraft:savanna_plateau", "minecraft:badlands",
       "minecraft:wooded_badlands", "minecraft:eroded_badlands"]),
-    ("tropical_hive", 4, LEAF_HIVE, ["minecraft:jungle", "minecraft:bamboo_jungle", "minecraft:sparse_jungle"]),
-    ("ender_hive", 4, ground(["minecraft:end_stone"]), ["minecraft:end_highlands", "minecraft:end_midlands",
+    ("tropical_hive", 8, LEAF_HIVE, ["minecraft:jungle", "minecraft:bamboo_jungle", "minecraft:sparse_jungle"]),
+    ("ender_hive", 8, ground(["minecraft:end_stone"]), ["minecraft:end_highlands", "minecraft:end_midlands",
                                                         "minecraft:small_end_islands", "minecraft:end_barrens"]),
-    ("wintry_hive", 2, ground(DIRT + ["minecraft:snow_block", "minecraft:snow"]),
+    ("wintry_hive", 16, ground(DIRT + ["minecraft:snow_block", "minecraft:snow"], SOIL),
      ["minecraft:snowy_plains", "minecraft:snowy_taiga", "minecraft:ice_spikes", "minecraft:snowy_slopes",
       "minecraft:grove"]),
-    ("marshy_hive", 2, ground(DIRT + ["minecraft:mud"]), ["minecraft:swamp", "minecraft:mangrove_swamp"]),
+    ("marshy_hive", 16, ground(DIRT + ["minecraft:mud"], SOIL), ["minecraft:swamp", "minecraft:mangrove_swamp"]),
 ]
+# Other mods' biomes with each hive: Biomes O' Plenty's, Gensokyo's, and any a mod puts in the
+# game's own groups. Each is optional, so a mod that is not there is no error.
+MODDED = {
+    "forest_hive": [
+        "#minecraft:is_forest",
+        "biomesoplenty:coniferous_forest",
+        "biomesoplenty:dead_forest",
+        "biomesoplenty:old_growth_dead_forest",
+        "biomesoplenty:fir_clearing",
+        "biomesoplenty:forested_field",
+        "biomesoplenty:maple_woods",
+        "biomesoplenty:mediterranean_forest",
+        "biomesoplenty:mystic_grove",
+        "biomesoplenty:old_growth_woodland",
+        "biomesoplenty:woodland",
+        "biomesoplenty:ominous_woods",
+        "biomesoplenty:orchard",
+        "biomesoplenty:origin_valley",
+        "biomesoplenty:pumpkin_patch",
+        "biomesoplenty:redwood_forest",
+        "biomesoplenty:seasonal_forest",
+        "biomesoplenty:hot_springs",
+        "biomesoplenty:spider_nest",
+        "horizon_gensokyo_legacy:magical_forest",
+        "horizon_gensokyo_legacy:sakura_forest",
+        "horizon_gensokyo_legacy:sanctuary",
+        "horizon_gensokyo_legacy:secret_heaven_cliff",
+        "horizon_gensokyo_legacy:tengu_settlement",
+        "horizon_gensokyo_legacy:untrodden_valley",
+        "horizon_gensokyo_legacy:youkai_mountain_foothills",
+        "horizon_gensokyo_legacy:youkai_mountain_summit",
+        "horizon_gensokyo_legacy:muenzuka",
+        "horizon_gensokyo_legacy:myouren_temple_barrens",
+    ],
+    "meadows_hive": [
+        "biomesoplenty:field",
+        "biomesoplenty:kerria_field",
+        "biomesoplenty:lavender_field",
+        "biomesoplenty:lily_field",
+        "biomesoplenty:rose_field",
+        "biomesoplenty:spider_lily_field",
+        "biomesoplenty:pasture",
+        "biomesoplenty:prairie",
+        "biomesoplenty:highland",
+        "biomesoplenty:moor",
+        "biomesoplenty:overgrown_greens",
+        "biomesoplenty:shrubland",
+        "biomesoplenty:rocky_shrubland",
+        "biomesoplenty:jade_cliffs",
+        "biomesoplenty:orchard",
+        "horizon_gensokyo_legacy:hill_of_the_nameless",
+        "horizon_gensokyo_legacy:plain_of_the_past",
+        "horizon_gensokyo_legacy:sunflower_plains",
+        "horizon_gensokyo_legacy:sakura_forest",
+        "horizon_gensokyo_legacy:misty_lake_shore",
+    ],
+    "modest_hive": [
+        "#minecraft:is_savanna",
+        "#minecraft:is_badlands",
+        "biomesoplenty:cold_desert",
+        "biomesoplenty:dryland",
+        "biomesoplenty:lush_desert",
+        "biomesoplenty:lush_savanna",
+        "biomesoplenty:scrubland",
+        "biomesoplenty:dune_beach",
+        "biomesoplenty:wasteland_steppe",
+        "biomesoplenty:volcanic_plains",
+    ],
+    "tropical_hive": [
+        "#minecraft:is_jungle",
+        "biomesoplenty:rainforest",
+        "biomesoplenty:rocky_rainforest",
+        "biomesoplenty:fungal_jungle",
+        "biomesoplenty:floodplain",
+        "biomesoplenty:tropics",
+        "biomesoplenty:subtropics",
+        "horizon_gensokyo_legacy:bamboo_forest_of_the_lost",
+    ],
+    "ender_hive": [
+        "biomesoplenty:end_wilds",
+        "biomesoplenty:end_reef",
+        "biomesoplenty:end_corruption",
+    ],
+    "wintry_hive": [
+        "biomesoplenty:auroral_garden",
+        "biomesoplenty:snowblossom_grove",
+        "biomesoplenty:snowy_coniferous_forest",
+        "biomesoplenty:snowy_fir_clearing",
+        "biomesoplenty:snowy_maple_woods",
+        "biomesoplenty:tundra",
+        "biomesoplenty:wintry_origin_valley",
+        "biomesoplenty:muskeg",
+    ],
+    "marshy_hive": [
+        "biomesoplenty:bayou",
+        "biomesoplenty:bog",
+        "biomesoplenty:marsh",
+        "biomesoplenty:wetland",
+        "horizon_gensokyo_legacy:genbu_ravine",
+        "horizon_gensokyo_legacy:misty_lake",
+    ],
+}
 worldgen_rs = ["//! Where the hives grow, written by gen_content.py: the placed features of",
-               "//! `data/forestry/worldgen/` and the biomes each is added to.", "",
-               "pub const HIVE_FEATURES: &[(&str, &[&str])] = &["]
+               "//! `data/forestry/worldgen/`, each added to the biomes of `#forestry:has_hive/<hive>`.", "",
+               "pub const HIVE_FEATURES: &[&str] = &["]
 for hive, chance, placement, biomes in WORLDGEN:
     write(od / "worldgen" / "configured_feature" / f"{hive}.json", {
         "type": "minecraft:simple_block",
         "config": {"to_place": {"type": "minecraft:simple_state_provider", "state": {"Name": f"{NS}:{hive}"}}}})
     write(od / "worldgen" / "placed_feature" / f"{hive}.json", {
         "feature": f"{NS}:{hive}",
-        "placement": [{"type": "minecraft:rarity_filter", "chance": max(1, round(128 / chance))},
+        "placement": [{"type": "minecraft:rarity_filter", "chance": chance},
                       {"type": "minecraft:in_square"}] + placement + [{"type": "minecraft:biome"}]})
-    worldgen_rs.append(f'    ("{hive}", &[{", ".join(json.dumps(b) for b in biomes)}]),')
+    write(od / "tags" / "worldgen" / "biome" / "has_hive" / f"{hive}.json", {
+        "values": biomes + [{"id": b, "required": False} for b in MODDED[hive]]})
+    worldgen_rs.append(f'    "{hive}",')
 worldgen_rs.append("];")
 (out / "src" / "worldgen.rs").write_text("\n".join(worldgen_rs) + "\n", encoding="utf-8")
 

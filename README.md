@@ -6,8 +6,8 @@ ported to Horizon as an SDK native mod, with Forestry's own textures.
 ## What is in it
 
 - **Hives** in the world: Forest and Tropical hives under tree leaves, and Meadows, Modest
-  (desert), Wintry, Marshy and Ender hives on the ground of their biomes, as rare as Forestry made
-  them. A broken hive gives a princess, a drone and its comb (Forestry's hive drops, ignoble
+  (desert), Wintry, Marshy and Ender hives on the ground of their biomes, about four times as common
+  as in Forestry, in Biomes O' Plenty's and Gensokyo's biomes too. A broken hive gives a princess, a drone and its comb (Forestry's hive drops, ignoble
   princesses and the rare Valiant bee included). The **Scoop** takes them quickly.
 - **44 species** in Forestry's branches, each with its colours, products, specialties, climate and
   template; **13 chromosomes** (species, speed, lifespan, fertility, temperature and humidity
